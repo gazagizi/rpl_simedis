@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="card card-sempit">
+    <h2>{{ judul }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="nama_poli">Nama Poli</label>
+        <input type="text" id="nama_poli" name="nama_poli" value="{{ data.nama_poli|default:'' }}" placeholder="Contoh: Poli Umum" required>
+        <label for="kode">Kode</label>
+        <input type="text" id="kode" name="kode" value="{{ data.kode|default:'' }}" maxlength="5" placeholder="Contoh: UMM" required>
+        <label for="keterangan">Keterangan</label>
+        <input type="text" id="keterangan" name="keterangan" value="{{ data.keterangan|default:'' }}">
+        <div class="tombol">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{% url 'poli_list' %}" class="btn btn-secondary">Kembali</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

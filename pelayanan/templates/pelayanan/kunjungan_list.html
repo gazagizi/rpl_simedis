@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Kunjungan{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>{% if user.is_staff %}Data Kunjungan{% else %}Kunjungan Saya{% endif %}</h2>
+    {% if user.is_staff %}<a href="{% url 'kunjungan_tambah' %}" class="btn btn-primary">+ Daftarkan Kunjungan</a>{% endif %}
+</div>
+<form method="get" class="form-cari">
+    <input type="date" name="tanggal" value="{{ tanggal }}" aria-label="Filter tanggal">
+    <select name="status" aria-label="Filter status">
+        <option value="">Semua status</option>
+        {% for nilai, label in pilihan_status %}
+        <option value="{{ nilai }}" {% if status == nilai %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    {% if tanggal or status %}<a href="{% url 'kunjungan_list' %}" class="btn btn-secondary">Reset</a>{% endif %}
+</form>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>Tanggal</th><th>No. RM</th><th>Pasien</th><th>Poli</th><th>Dokter</th><th>Keluhan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for k in daftar_kunjungan %}
+            <tr>
+                <td>{{ k.tanggal|date:"d/m/Y" }}</td>
+                <td>{{ k.pasien.no_rm }}</td>
+                <td><a href="{% url 'pasien_detail' k.pasien.id %}">{{ k.pasien.nama }}</a></td>
+                <td>{{ k.poli }}</td>
+                <td>{{ k.dokter }}</td>
+                <td>{{ k.keluhan_awal }}</td>
+                <td><span class="status status-{{ k.status }}">{{ k.get_status_display }}</span></td>
+                <td class="aksi">
+                    {% if not user.is_staff and k.status != 'batal' %}
+                        <a href="{% url 'periksa' k.id %}" class="btn btn-primary btn-sm">{% if k.status == 'selesai' %}Ubah RM{% else %}Periksa{% endif %}</a>
+                    {% endif %}
+                    {% if k.status == 'selesai' %}<a href="{% url 'rekam_detail' k.id %}" class="btn btn-info btn-sm">Rekam Medis</a>{% endif %}
+                    {% if user.is_staff %}
+                        <a href="{% url 'kunjungan_edit' k.id %}" class="btn btn-edit btn-sm">Edit</a>
+                        <a href="{% url 'kunjungan_hapus' k.id %}" class="btn btn-danger btn-sm">Hapus</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="8" class="kosong">Tidak ada data kunjungan.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

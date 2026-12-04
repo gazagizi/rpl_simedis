@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <div>
+        <h2>Dashboard</h2>
+        <p class="muted">{{ hari_ini|date:"l, d F Y" }}{% if dokter %} &middot; {{ dokter.nama }} ({{ dokter.poli }}){% endif %}</p>
+    </div>
+</div>
+<div class="statistik">
+    <div class="stat "><div class="stat-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><span>Total Pasien</span><strong>{{ total_pasien }}</strong></div></div>
+    <div class="stat stat-biru"><div class="stat-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg></div><div><span>Kunjungan Hari Ini</span><strong>{{ kunjungan_hari_ini }}</strong></div></div>
+    <div class="stat stat-kuning"><div class="stat-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><span>Belum Selesai</span><strong>{{ menunggu }}</strong></div></div>
+    <div class="stat stat-hijau"><div class="stat-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><span>Selesai Hari Ini</span><strong>{{ selesai }}</strong></div></div>
+    {% if user.is_staff %}<div class="stat stat-ungu"><div class="stat-ikon"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div><div><span>Dokter</span><strong>{{ total_dokter }}</strong></div></div>{% endif %}
+</div>
+
+<div class="judul-halaman">
+    <h3 class="sub-judul">Kunjungan Terbaru</h3>
+    <a href="{% url 'kunjungan_list' %}" class="btn btn-secondary btn-sm">Lihat semua</a>
+</div>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>Tanggal</th><th>No. RM</th><th>Pasien</th><th>Poli</th><th>Dokter</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for k in kunjungan_terbaru %}
+            <tr>
+                <td>{{ k.tanggal|date:"d/m/Y" }}</td>
+                <td>{{ k.pasien.no_rm }}</td>
+                <td>{{ k.pasien.nama }}</td>
+                <td>{{ k.poli }}</td>
+                <td>{{ k.dokter }}</td>
+                <td><span class="status status-{{ k.status }}">{{ k.get_status_display }}</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="kosong">Belum ada kunjungan.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

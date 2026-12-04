@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Pemeriksaan{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>Pemeriksaan Pasien</h2>
+    <a href="{% url 'kunjungan_list' %}" class="btn btn-secondary">Kembali</a>
+</div>
+<div class="card">
+    <div class="info-grid">
+        <div><span>No. RM</span><strong>{{ kunjungan.pasien.no_rm }}</strong></div>
+        <div><span>Pasien</span><strong>{{ kunjungan.pasien.nama }} ({{ kunjungan.pasien.jenis_kelamin }}, {{ kunjungan.pasien.umur }} th)</strong></div>
+        <div><span>Tanggal</span><strong>{{ kunjungan.tanggal|date:"d F Y" }}</strong></div>
+        <div><span>Gol. Darah</span><strong>{{ kunjungan.pasien.get_gol_darah_display }}</strong></div>
+        <div class="lebar"><span>Alergi</span><strong class="{% if kunjungan.pasien.alergi %}teks-bahaya{% endif %}">{{ kunjungan.pasien.alergi|default:"Tidak ada" }}</strong></div>
+    </div>
+</div>
+
+<div class="dua-kolom">
+    <form method="post" class="card">
+        {% csrf_token %}
+        <h3 class="soap">S &middot; Subjective</h3>
+        <label for="keluhan">Keluhan pasien</label>
+        <textarea id="keluhan" name="keluhan" rows="3" required>{{ data.keluhan|default:'' }}</textarea>
+
+        <h3 class="soap">O &middot; Objective</h3>
+        <div class="baris-4">
+            <div><label for="tensi">Tensi (mmHg)</label><input type="text" id="tensi" name="tensi" value="{{ data.tensi|default:'' }}" placeholder="120/80"></div>
+            <div><label for="suhu">Suhu (&deg;C)</label><input type="text" id="suhu" name="suhu" value="{{ data.suhu|default:'' }}" placeholder="36.5"></div>
+            <div><label for="nadi">Nadi (x/menit)</label><input type="number" id="nadi" name="nadi" value="{{ data.nadi|default:'' }}" min="0"></div>
+            <div><label for="berat_badan">Berat (kg)</label><input type="text" id="berat_badan" name="berat_badan" value="{{ data.berat_badan|default:'' }}"></div>
+        </div>
+        <label for="pemeriksaan">Hasil pemeriksaan fisik</label>
+        <textarea id="pemeriksaan" name="pemeriksaan" rows="2">{{ data.pemeriksaan|default:'' }}</textarea>
+
+        <h3 class="soap">A &middot; Assessment</h3>
+        <label for="diagnosa">Diagnosa</label>
+        <input type="text" id="diagnosa" name="diagnosa" value="{{ data.diagnosa|default:'' }}" required>
+
+        <h3 class="soap">P &middot; Plan</h3>
+        <label for="tindakan">Tindakan</label>
+        <textarea id="tindakan" name="tindakan" rows="2">{{ data.tindakan|default:'' }}</textarea>
+        <label for="resep">Resep obat</label>
+        <textarea id="resep" name="resep" rows="3" placeholder="Satu obat per baris">{{ data.resep|default:'' }}</textarea>
+        <label for="catatan">Catatan / anjuran</label>
+        <textarea id="catatan" name="catatan" rows="2">{{ data.catatan|default:'' }}</textarea>
+
+        <div class="tombol">
+            <button type="submit" class="btn btn-primary">Simpan Rekam Medis</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <h3 class="sub-judul">Riwayat Sebelumnya</h3>
+        {% for r in riwayat %}
+            <div class="riwayat-item">
+                <strong>{{ r.kunjungan.tanggal|date:"d/m/Y" }}</strong> &middot; {{ r.kunjungan.dokter }}<br>
+                <span>Diagnosa: {{ r.diagnosa }}</span><br>
+                <a href="{% url 'rekam_detail' r.kunjungan.id %}">Lihat detail</a>
+            </div>
+        {% empty %}
+            <p class="muted">Belum ada riwayat rekam medis.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

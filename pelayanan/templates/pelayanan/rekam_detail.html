@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Rekam Medis {{ kunjungan.pasien.no_rm }}{% endblock %}
+{% block content %}
+<div class="judul-halaman no-print">
+    <h2>Rekam Medis</h2>
+    <div>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Cetak</button>
+        <a href="{% url 'pasien_detail' kunjungan.pasien.id %}" class="btn btn-secondary">Riwayat Pasien</a>
+    </div>
+</div>
+<div class="card cetak">
+    <div class="kop">
+        <strong>RS SEHAT SENTOSA</strong><br>
+        <span>Lembar Rekam Medis Rawat Jalan</span>
+    </div>
+    <div class="info-grid">
+        <div><span>No. RM</span><strong>{{ kunjungan.pasien.no_rm }}</strong></div>
+        <div><span>Nama Pasien</span><strong>{{ kunjungan.pasien.nama }}</strong></div>
+        <div><span>Umur / JK</span><strong>{{ kunjungan.pasien.umur }} th / {{ kunjungan.pasien.get_jenis_kelamin_display }}</strong></div>
+        <div><span>Tanggal Periksa</span><strong>{{ kunjungan.tanggal|date:"d F Y" }}</strong></div>
+        <div><span>Poli</span><strong>{{ kunjungan.poli }}</strong></div>
+        <div><span>Dokter</span><strong>{{ kunjungan.dokter }}</strong></div>
+        <div class="lebar"><span>Alergi</span><strong>{{ kunjungan.pasien.alergi|default:"Tidak ada" }}</strong></div>
+    </div>
+    <table class="tabel tabel-soap">
+        <tr><th>S</th><td><strong>Keluhan:</strong> {{ rekam.keluhan|linebreaksbr }}</td></tr>
+        <tr><th>O</th><td>
+            Tensi: {{ rekam.tensi|default:"-" }} mmHg &middot; Suhu: {{ rekam.suhu|default:"-" }} &deg;C &middot;
+            Nadi: {{ rekam.nadi|default:"-" }} x/menit &middot; Berat: {{ rekam.berat_badan|default:"-" }} kg<br>
+            {{ rekam.pemeriksaan|default:"-"|linebreaksbr }}
+        </td></tr>
+        <tr><th>A</th><td><strong>{{ rekam.diagnosa }}</strong></td></tr>
+        <tr><th>P</th><td>
+            <strong>Tindakan:</strong> {{ rekam.tindakan|default:"-"|linebreaksbr }}<br>
+            <strong>Resep:</strong><br>{{ rekam.resep|default:"-"|linebreaksbr }}<br>
+            <strong>Catatan:</strong> {{ rekam.catatan|default:"-"|linebreaksbr }}
+        </td></tr>
+    </table>
+    <div class="ttd">
+        <span>Dokter Pemeriksa,</span>
+        <br><br><br>
+        <strong>{{ kunjungan.dokter.nama }}</strong><br>
+        <small>{{ kunjungan.dokter.sip }}</small>
+    </div>
+</div>
+{% endblock %}

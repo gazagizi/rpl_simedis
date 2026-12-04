@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Data Pasien{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>Data Pasien</h2>
+    {% if user.is_staff %}<a href="{% url 'pasien_tambah' %}" class="btn btn-primary">+ Tambah Pasien</a>{% endif %}
+</div>
+<form method="get" class="form-cari">
+    <input type="text" name="q" value="{{ q }}" placeholder="Cari nama, No. RM, atau NIK" aria-label="Cari pasien">
+    <button type="submit" class="btn btn-primary">Cari</button>
+    {% if q %}<a href="{% url 'pasien_list' %}" class="btn btn-secondary">Reset</a>{% endif %}
+</form>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>No. RM</th><th>Nama</th><th>NIK</th><th>L/P</th><th>Umur</th><th>No. HP</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for pasien in halaman %}
+            <tr>
+                <td><strong>{{ pasien.no_rm }}</strong></td>
+                <td>{{ pasien.nama }}</td>
+                <td>{{ pasien.nik }}</td>
+                <td>{{ pasien.jenis_kelamin }}</td>
+                <td>{{ pasien.umur }} th</td>
+                <td>{{ pasien.no_hp }}</td>
+                <td class="aksi">
+                    <a href="{% url 'pasien_detail' pasien.id %}" class="btn btn-info btn-sm">Detail</a>
+                    {% if user.is_staff %}
+                    <a href="{% url 'pasien_edit' pasien.id %}" class="btn btn-edit btn-sm">Edit</a>
+                    <a href="{% url 'pasien_hapus' pasien.id %}" class="btn btn-danger btn-sm">Hapus</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="kosong">Data pasien tidak ditemukan.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if halaman.paginator.num_pages > 1 %}
+    <div class="pagination">
+        {% if halaman.has_previous %}<a href="?q={{ q }}&page={{ halaman.previous_page_number }}">&laquo; Sebelumnya</a>{% endif %}
+        <span>Halaman {{ halaman.number }} dari {{ halaman.paginator.num_pages }}</span>
+        {% if halaman.has_next %}<a href="?q={{ q }}&page={{ halaman.next_page_number }}">Berikutnya &raquo;</a>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

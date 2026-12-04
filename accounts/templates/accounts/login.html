@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="login-wrap">
+    <div class="card login-card">
+        <span class="brand-logo besar">+</span>
+        <h2>Masuk ke SIMEDIS</h2>
+        <p class="muted">Gunakan akun petugas atau dokter.</p>
+        <form method="post">
+            {% csrf_token %}
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username" required autofocus>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

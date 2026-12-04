@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Data Poli{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>Data Poli</h2>
+    <a href="{% url 'poli_tambah' %}" class="btn btn-primary">+ Tambah Poli</a>
+</div>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>Kode</th><th>Nama Poli</th><th>Keterangan</th><th>Jumlah Dokter</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for poli in daftar_poli %}
+            <tr>
+                <td>{{ poli.kode }}</td>
+                <td>{{ poli.nama_poli }}</td>
+                <td>{{ poli.keterangan|default:"-" }}</td>
+                <td>{{ poli.dokter.count }}</td>
+                <td class="aksi">
+                    <a href="{% url 'poli_edit' poli.id %}" class="btn btn-edit btn-sm">Edit</a>
+                    <a href="{% url 'poli_hapus' poli.id %}" class="btn btn-danger btn-sm">Hapus</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="kosong">Belum ada data poli.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

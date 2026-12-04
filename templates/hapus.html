@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="card card-sempit">
+    <h2>{{ judul }}</h2>
+    <p>Yakin ingin menghapus <strong>{{ objek }}</strong>? Data yang dihapus tidak bisa dikembalikan.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+        <a href="{% url batal_url %}" class="btn btn-secondary">Batal</a>
+    </form>
+</div>
+{% endblock %}

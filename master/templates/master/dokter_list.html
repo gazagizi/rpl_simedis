@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Data Dokter{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>Data Dokter</h2>
+    <a href="{% url 'dokter_tambah' %}" class="btn btn-primary">+ Tambah Dokter</a>
+</div>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>Nama</th><th>No. SIP</th><th>Spesialisasi</th><th>Poli</th><th>No. HP</th><th>Username</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for dokter in daftar_dokter %}
+            <tr>
+                <td>{{ dokter.nama }}</td>
+                <td>{{ dokter.sip }}</td>
+                <td>{{ dokter.spesialisasi }}</td>
+                <td>{{ dokter.poli }}</td>
+                <td>{{ dokter.no_hp|default:"-" }}</td>
+                <td>{{ dokter.user.username }}</td>
+                <td class="aksi">
+                    <a href="{% url 'dokter_edit' dokter.id %}" class="btn btn-edit btn-sm">Edit</a>
+                    <a href="{% url 'dokter_hapus' dokter.id %}" class="btn btn-danger btn-sm">Hapus</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="kosong">Belum ada data dokter.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

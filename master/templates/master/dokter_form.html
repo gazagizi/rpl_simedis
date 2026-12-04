@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="card card-sedang">
+    <h2>{{ judul }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="nama">Nama Lengkap (beserta gelar)</label>
+        <input type="text" id="nama" name="nama" value="{{ data.nama|default:'' }}" placeholder="Contoh: dr. Andi Pratama" required>
+        <div class="baris-2">
+            <div>
+                <label for="sip">No. SIP</label>
+                <input type="text" id="sip" name="sip" value="{{ data.sip|default:'' }}" required>
+            </div>
+            <div>
+                <label for="no_hp">No. HP</label>
+                <input type="text" id="no_hp" name="no_hp" value="{{ data.no_hp|default:'' }}">
+            </div>
+        </div>
+        <div class="baris-2">
+            <div>
+                <label for="spesialisasi">Spesialisasi</label>
+                <input type="text" id="spesialisasi" name="spesialisasi" value="{{ data.spesialisasi|default:'' }}" required>
+            </div>
+            <div>
+                <label for="poli_dokter">Poli</label>
+                <select id="poli_dokter" name="poli" required>
+                    <option value="">-- Pilih Poli --</option>
+                    {% for poli in daftar_poli %}
+                    <option value="{{ poli.id }}" {% if data.poli == poli.id|stringformat:"s" %}selected{% endif %}>{{ poli.nama_poli }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <h3 class="sub-judul">Akun Login</h3>
+        <div class="baris-2">
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" value="{{ data.username|default:'' }}" required>
+            </div>
+            <div>
+                <label for="password">Password {% if mode_edit %}<small>(kosongkan jika tidak diganti)</small>{% endif %}</label>
+                <input type="password" id="password" name="password" minlength="6" {% if not mode_edit %}required{% endif %}>
+            </div>
+        </div>
+        <div class="tombol">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{% url 'dokter_list' %}" class="btn btn-secondary">Kembali</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

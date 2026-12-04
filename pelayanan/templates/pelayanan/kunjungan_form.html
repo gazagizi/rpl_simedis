@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ judul }}{% endblock %}
+{% block content %}
+<div class="card card-sedang">
+    <h2>{{ judul }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="pasien">Pasien</label>
+        <select id="pasien" name="pasien" required>
+            <option value="">-- Pilih Pasien --</option>
+            {% for p in daftar_pasien %}
+            <option value="{{ p.id }}" {% if data.pasien == p.id|stringformat:"s" %}selected{% endif %}>{{ p.no_rm }} - {{ p.nama }}</option>
+            {% endfor %}
+        </select>
+        <div class="baris-2">
+            <div>
+                <label for="poli">Poli Tujuan</label>
+                <select id="poli" name="poli" required>
+                    <option value="">-- Pilih Poli --</option>
+                    {% for poli in daftar_poli %}
+                    <option value="{{ poli.id }}" {% if data.poli == poli.id|stringformat:"s" %}selected{% endif %}>{{ poli.nama_poli }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="dokter">Dokter</label>
+                <select id="dokter" name="dokter" required>
+                    <option value="">-- Pilih Dokter --</option>
+                    {% for d in daftar_dokter %}
+                    <option value="{{ d.id }}" data-poli="{{ d.poli_id }}" {% if data.dokter == d.id|stringformat:"s" %}selected{% endif %}>{{ d.nama }} ({{ d.poli }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="baris-2">
+            <div>
+                <label for="tanggal">Tanggal Kunjungan</label>
+                <input type="date" id="tanggal" name="tanggal" value="{{ data.tanggal|default:'' }}" required>
+            </div>
+            {% if mode_edit %}
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    {% for nilai, label in pilihan_status %}
+                    <option value="{{ nilai }}" {% if data.status == nilai %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+        </div>
+        <label for="keluhan_awal">Keluhan Awal</label>
+        <input type="text" id="keluhan_awal" name="keluhan_awal" value="{{ data.keluhan_awal|default:'' }}" required>
+        <div class="tombol">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{% url 'kunjungan_list' %}" class="btn btn-secondary">Kembali</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}{{ pasien.nama }}{% endblock %}
+{% block content %}
+<div class="judul-halaman">
+    <h2>Detail Pasien</h2>
+    <div>
+        {% if user.is_staff %}
+        <a href="{% url 'kunjungan_tambah' %}?pasien={{ pasien.id }}" class="btn btn-primary">+ Daftarkan Kunjungan</a>
+        <a href="{% url 'pasien_edit' pasien.id %}" class="btn btn-edit">Edit</a>
+        {% endif %}
+        <a href="{% url 'pasien_list' %}" class="btn btn-secondary">Kembali</a>
+    </div>
+</div>
+<div class="card">
+    <div class="info-grid">
+        <div><span>No. RM</span><strong>{{ pasien.no_rm }}</strong></div>
+        <div><span>Nama</span><strong>{{ pasien.nama }}</strong></div>
+        <div><span>NIK</span><strong>{{ pasien.nik }}</strong></div>
+        <div><span>Tanggal Lahir</span><strong>{{ pasien.tgl_lahir|date:"d F Y" }} ({{ pasien.umur }} th)</strong></div>
+        <div><span>Jenis Kelamin</span><strong>{{ pasien.get_jenis_kelamin_display }}</strong></div>
+        <div><span>Golongan Darah</span><strong>{{ pasien.get_gol_darah_display }}</strong></div>
+        <div><span>No. HP</span><strong>{{ pasien.no_hp }}</strong></div>
+        <div><span>Alergi</span><strong class="{% if pasien.alergi %}teks-bahaya{% endif %}">{{ pasien.alergi|default:"Tidak ada" }}</strong></div>
+        <div class="lebar"><span>Alamat</span><strong>{{ pasien.alamat }}</strong></div>
+    </div>
+</div>
+
+<h3 class="sub-judul">Riwayat Kunjungan &amp; Rekam Medis</h3>
+<div class="card">
+    <table class="tabel">
+        <thead><tr><th>Tanggal</th><th>Poli</th><th>Dokter</th><th>Keluhan</th><th>Diagnosa</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody>
+        {% for k in riwayat %}
+            <tr>
+                <td>{{ k.tanggal|date:"d/m/Y" }}</td>
+                <td>{{ k.poli }}</td>
+                <td>{{ k.dokter }}</td>
+                <td>{{ k.keluhan_awal }}</td>
+                <td>{% if k.rekam_medis %}{{ k.rekam_medis.diagnosa }}{% else %}-{% endif %}</td>
+                <td><span class="status status-{{ k.status }}">{{ k.get_status_display }}</span></td>
+                <td>{% if k.rekam_medis %}<a href="{% url 'rekam_detail' k.id %}" class="btn btn-info btn-sm">Lihat</a>{% else %}-{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="kosong">Pasien ini belum pernah berkunjung.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
